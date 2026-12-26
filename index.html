@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Dice Land | A castle-smashing dice game for iPhone</title>
+<meta name="description" content="2 Dice Land is a castle-smashing dice game for iPhone, designed by 10-year-old kids. Flick dice, knock down castles and be the last king standing.">
+<link rel="canonical" href="https://diceland.botalon.xyz/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2 Dice Land">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://diceland.botalon.xyz/">
+<meta property="og:title" content="2 Dice Land">
+<meta property="og:description" content="Flick dice. Smash castles. Keep your king standing.">
+<meta property="og:image" content="https://diceland.botalon.xyz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name 2 Dice Land above a castle built of white dice on a green table">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#8CCBF0">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "2 Dice Land",
+  "url": "https://diceland.botalon.xyz/",
+  "description": "A castle-smashing dice game for iPhone. Flick dice, knock down castles and be the last king standing. For 3 or 4 players, people or computer players.",
+  "genre": ["Dice game", "Family"],
+  "gamePlatform": "iPhone",
+  "operatingSystem": "iOS",
+  "applicationCategory": "Game",
+  "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 4 },
+  "inLanguage": ["en", "es"],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Botalón",
+    "legalName": "Botalón LLC",
+    "url": "https://botalon.xyz/"
+  }
+}
+</script>
+
+<style>
+  /* Lilita One and Nunito are served from this site (SIL Open Font License). */
+  @font-face { font-family: 'Lilita One'; font-weight: 400; font-display: swap; src: url(/fonts/lilita-one-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Nunito'; font-weight: 700 800; font-display: swap; src: url(/fonts/nunito-latin.woff2) format('woff2'); }
+  :root { --ink: #1E1B3A; --sky: #8CCBF0; --table: #2F8A62; --surface: #fff; --gold: #FFC93C; --p1: #2563C9; --p2: #F58A3C; --p3: #7A3FB0; --p4: #F28DB5; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font: 700 17px/1.5 Nunito, system-ui, sans-serif; overflow-x: clip; }
+  .in { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: 'Lilita One', 'Arial Black', sans-serif; font-weight: 400; line-height: 1.05; margin: 0; }
+  h1 { font-size: clamp(60px, 12vw, 116px); }
+  h2 { font-size: clamp(32px, 5vw, 44px); margin-bottom: 12px; }
+  h3 { font-size: 22px; margin-bottom: 4px; }
+  p { margin: 10px 0; max-width: 60ch; }
+  a { color: inherit; text-underline-offset: .2em; }
+  a:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 5; background: #fff; padding: 10px 14px; }
+
+  .hero { text-align: center; padding: 56px 0 0; }
+  .hero .tag { font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; margin: 10px auto 18px; }
+  .chip { display: inline-block; background: var(--gold); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); padding: 12px 20px; font: 400 20px/1.2 'Lilita One', 'Arial Black', sans-serif; }
+  .hill { background: var(--table); border-top: 4px solid var(--ink); margin-top: 150px; }
+  .hero-shot { display: block; width: min(300px, 70vw); height: auto; margin: -110px auto 0; border: 4px solid var(--ink); border-radius: 28px; box-shadow: 0 8px 0 var(--ink); }
+
+  .green { background: #2A7D58; color: #fff; padding: 56px 0 64px; }
+  .card { background: var(--surface); color: var(--ink); border: 4px solid var(--ink); border-radius: 20px; padding: 22px 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  .card p { margin: 0; }
+  .num { display: inline-block; width: 40px; height: 40px; line-height: 34px; text-align: center; border: 3px solid var(--ink); border-radius: 13px; font: 400 22px/34px 'Lilita One', sans-serif; margin-bottom: 10px; }
+  .n1 { background: var(--p1); color: #fff; } .n2 { background: var(--p2); } .n3 { background: var(--p3); color: #fff; }
+
+  .skyband { padding: 56px 0 64px; }
+  .two { display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: start; }
+  .lead { font-size: 20px; }
+  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+  .facts dt { font-weight: 700; opacity: .8; }
+  .facts dd { margin: 0; font-weight: 800; }
+
+  .shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 20px; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border: 4px solid var(--ink); border-radius: 20px; }
+  .shots figcaption { margin-top: 8px; font-size: 16px; line-height: 1.3; }
+
+  footer { background: var(--ink); color: #fff; padding: 30px 0; }
+  footer .in { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; align-items: center; }
+  footer a { display: inline-block; padding: 12px 0; }
+
+  @media (max-width: 800px) {
+    .grid3, .two { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="in">
+    <h1>2 Dice Land</h1>
+    <p class="tag">Flick dice. Smash castles. Keep your king standing.</p>
+    <div class="chip">A dice game for iPhone, designed by kids</div>
+  </div>
+  <div class="hill">
+    <img class="hero-shot" src="/screens/home.png" width="390" height="844" alt="The home screen of 2 Dice Land: the game's name above a castle built of white dice on a green table, with Play and How to play buttons">
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="green">
+    <div class="in">
+      <h2>How it plays</h2>
+      <div class="grid3">
+        <div class="card"><div class="num n1">1</div><h3>Build your castle</h3><p>Every player builds a castle of dice around a king and his soldiers. Pick a ready-made castle or build your own.</p></div>
+        <div class="card"><div class="num n2">2</div><h3>Roll, then flick</h3><p>Roll two dice to attack. Then swipe up to flick a die at another player's castle and knock it down.</p></div>
+        <div class="card"><div class="num n3">3</div><h3>Last king standing</h3><p>When your king falls, a soldier can fall in his place. With no soldiers left, you are out. The last king standing wins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skyband">
+    <div class="in two">
+      <div>
+        <h2>Made by kids, for their phones</h2>
+        <p class="lead">2 Dice Land was designed by 10-year-old kids over a vacation. They wanted a way to play their game on their phones, so we built it following their rules.</p>
+        <p>It is a kid-designed, kid-friendly game built around flicking dice at other dice and knocking down what is in a wall. That is what makes it fun.</p>
+      </div>
+      <div class="card">
+        <dl class="facts">
+          <dt>For</dt><dd>iPhone</dd>
+          <dt>Players</dt><dd>3 or 4, people or computer players</dd>
+          <dt>Play</dt><dd>On one shared phone, or online through Game Center</dd>
+          <dt>Languages</dt><dd>English and Spanish</dd>
+          <dt>Made by</dt><dd><a href="https://botalon.xyz/">Botalón</a></dd>
+          <dt>Status</dt><dd>In development. Not on the App Store yet</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="green">
+    <div class="in">
+      <h2>A look at the game</h2>
+      <p>Screens from the game's design. The finished game may look a little different.</p>
+      <div class="shots">
+        <figure><img src="/screens/build.png" width="390" height="844" loading="lazy" alt="Building a castle of dice on a blue mat, with buttons for Great wall, Three towers, Square fort and Build my own"><figcaption>Build your castle</figcaption></figure>
+        <figure><img src="/screens/turn.png" width="390" height="844" loading="lazy" alt="Player 1's turn, with a castle of dice and a Roll two dice button"><figcaption>Roll two dice</figcaption></figure>
+        <figure><img src="/screens/flick.png" width="390" height="844" loading="lazy" alt="A blue die on a launch circle with an arrow pointing at another player's castle"><figcaption>Swipe up to flick</figcaption></figure>
+        <figure><img src="/screens/crash.png" width="390" height="844" loading="lazy" alt="A flicked die crashing into a castle and knocking a die off the wall"><figcaption>Crash</figcaption></figure>
+        <figure><img src="/screens/king-fell.png" width="390" height="844" loading="lazy" alt="A fallen castle with only the king and one soldier left standing on an orange mat"><figcaption>The king falls</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div>2 Dice Land is made by <a href="https://botalon.xyz/">Botalón LLC</a>.</div>
+    <div><a href="/privacy">Privacy</a> · <a href="/support">Help</a> · <a href="mailto:ahead@botalon.xyz">ahead@botalon.xyz</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
