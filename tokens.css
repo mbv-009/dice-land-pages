@@ -1,0 +1,30 @@
+/* 2 Dice Land: the values of the game. */
+:root {
+  --text-button-main: 25px;
+  /* scene */
+  --color-ink: #1E1B3A;          /* outlines, text, pips */
+  --color-sky: #8CCBF0;
+  --color-table: #2F8A62;        /* the 3D table */
+  --color-die-faded: #5DB189;    /* the waiting die of a gray player */
+  --color-surface: #FFFFFF;
+  --color-gold: #FFC93C;         /* main button, selection, crown, Target label */
+  --color-helmet: #DFE9FF;
+  /* players, in seat order, with the text colour that goes on each */
+  --color-player-1: #2563C9;  --color-on-player-1: #FFFFFF;
+  --color-player-2: #F58A3C;  --color-on-player-2: #1E1B3A;
+  --color-player-3: #9450EE;  --color-on-player-3: #FFFFFF;
+  --color-player-4: #F28DB5;  --color-on-player-4: #1E1B3A;
+  /* two more that a player can pick */
+  --color-player-5: #CC2121;  --color-on-player-5: #FFFFFF;
+  --color-player-6: #C2C6CF;  --color-on-player-6: #1E1B3A;
+  /* fallen people and disabled buttons */
+  --color-fallen-fill: #DDE0E8;  --color-fallen-line: #A4A9B8;  --color-fallen-cross: #D3122E;
+  --color-disabled: #E4E9F0;     --color-on-disabled: #5A5873;
+  /* shape */
+  --line-thick: 4px;  --line-thin: 3px;
+  --radius-card: 20px;  --radius-button: 18px;  --radius-chip: 13px;
+  --shadow-button: 0 5px 0 var(--color-ink);
+  /* layout */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;
+  --tap-min: 48px;  --tap-main: 64px;  --column-max: 460px;  --column-large: 620px;
+}

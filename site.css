@@ -1,0 +1,199 @@
+/* The look of a web site for 2 Dice Land. WEB, in the design standard.
+   Load tokens.css before this file. Colors, lines, corners and spaces are its own; no
+   color is written here. Only what the web needs besides stands in :root. */
+
+/* Nunito, SIL Open Font License 1.1: fonts/OFL.txt */
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/nunito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font: ui-rounded, "Nunito", system-ui, sans-serif;
+  /* The app's sizes at the usual text size, 16 px to the rem. */
+  --type-hero: clamp(2.125rem, 1.4rem + 3.2vw, 3.25rem);
+  --type-title: 2.125rem;
+  --type-heading: 1.375rem;
+  --type-body: 1.0625rem;
+  --type-small: 1rem;
+  --type-label: 0.8125rem;
+  --measure: 38rem;
+  --page: 68rem;
+  --space-section: 3rem;
+  --press: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-sky);
+  color: var(--color-ink);
+  font: 500 var(--type-body)/1.5 var(--font);
+  overflow-wrap: break-word;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: var(--type-hero); }
+h2 { font-size: var(--type-title); }
+h3 { font-size: var(--type-heading); }
+p, ul { margin: 0; max-width: var(--measure); }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+
+/* Ink with white inside it: seen on every color. Never taken away. */
+:focus-visible {
+  outline: var(--line-thin) solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-surface);
+}
+
+.wrap { width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 var(--space-4); }
+.stack { display: grid; gap: var(--space-3); }
+.section { padding: var(--space-section) 0; }
+
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: -10rem;
+  z-index: 1;
+}
+.skip:focus { top: var(--space-4); }
+
+/* Buttons. A link that is a button has the same class. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) 1.5rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--line-thick) solid var(--color-ink);
+  border-radius: var(--radius-button);
+  font: 800 var(--type-small)/1.2 var(--font);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--color-helmet); }
+.button:active { transform: translateY(var(--press)); }
+.button.main {
+  min-height: var(--tap-main);
+  margin-bottom: 5px;
+  background: var(--color-gold);
+  box-shadow: var(--shadow-button);
+  font-size: var(--text-button-main);
+}
+.button.main:active { box-shadow: 0 3px 0 var(--color-ink); }
+.button.main:focus-visible { outline-offset: 8px; box-shadow: var(--shadow-button), 0 0 0 8px var(--color-surface); }
+.button[aria-disabled="true"], .button:disabled {
+  background: var(--color-disabled);
+  color: var(--color-on-disabled);
+  box-shadow: none;
+  cursor: default;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: var(--line-thick) solid var(--color-ink);
+  border-radius: var(--radius-card);
+}
+.note {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-gold);
+  border: var(--line-thin) dashed var(--color-ink);
+  border-radius: var(--radius-chip);
+  font-weight: 800;
+}
+.cards { display: grid; gap: var(--space-4); }
+
+.top { padding: var(--space-3) 0; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.top .logo img { height: 3.25rem; width: auto; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.top nav a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 800; }
+
+/* Sky above, grass below, and an ink line where they meet. */
+.hero {
+  background: linear-gradient(var(--color-sky) 0 62%, var(--color-ink) 62% calc(62% + 3px), var(--color-table) calc(62% + 3px));
+  border-bottom: var(--line-thick) solid var(--color-ink);
+}
+.hero .wrap { display: grid; gap: 1.5rem; justify-items: center; padding-block: 1.5rem 2.5rem; text-align: center; }
+.hero .words { display: grid; gap: var(--space-4); justify-items: center; }
+.hero .logo { width: min(17rem, 80%); }
+.shot {
+  width: min(15rem, 70%);
+  border: var(--line-thick) solid var(--color-ink);
+  border-radius: 1.75rem;
+  background: var(--color-surface);
+}
+
+/* A page of reading: privacy, help. */
+.prose { display: grid; gap: var(--space-4); max-width: calc(var(--measure) + 3rem); }
+.prose h1 { font-size: var(--type-title); }
+.prose .ask { font-size: var(--type-heading); }
+.prose ul { padding-left: 1.25rem; }
+.prose li + li { margin-top: var(--space-2); }
+
+/* None is needed today. */
+.field { display: grid; gap: var(--space-1); max-width: 28rem; }
+.field label { font-weight: 800; }
+.field input, .field textarea {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--line-thin) solid var(--color-ink);
+  border-radius: var(--radius-chip);
+  font: 500 var(--type-body)/1.4 var(--font);
+}
+.field ::placeholder { color: var(--color-on-disabled); opacity: 1; }
+.field [aria-invalid="true"] { border-width: 6px; }
+.field .error { font-weight: 800; }
+
+
+.foot { background: var(--color-table); color: var(--color-surface); border-top: var(--line-thick) solid var(--color-ink); font-weight: 800; }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: var(--space-3); }
+.foot small { flex-basis: 100%; font-size: 1.1875rem; }
+/* White on the table's green is for large, heavy words only. */
+.foot a, .foot span { display: inline-flex; align-items: center; min-height: var(--tap-min); font-size: 1.1875rem; }
+
+/* 600 px, where the app's screens have room to spare. */
+@media (min-width: 37.5em) {
+  .button { width: auto; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+/* 900 px, where the app puts words and picture side by side. */
+@media (min-width: 56.25em) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .hero .wrap { grid-template-columns: 1fr 1fr; align-items: center; padding-block: 2.5rem 3rem; }
+  .hero .words { justify-items: start; text-align: start; padding: 1.5rem; background: var(--color-surface); border: var(--line-thick) solid var(--color-ink); border-radius: var(--radius-card); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Apple's own App Store button, as it comes. The free space is a quarter of its height. */
+.badge { display: inline-block; margin: 0.875rem; }
+.badge img { height: 3.5rem; width: auto; }
+
+/* "Help" is a short word: 44 is the floor for anything to tap. */
+.top nav a, .foot a { min-width: 2.75rem; }
+
+picture { display: contents; }
+picture source { display: none; }
+
+/* More screens of the game: two across, four where there is room. */
+.screens { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.screens figure { display: grid; gap: var(--space-2); justify-items: center; align-content: start; margin: 0; text-align: center; font-weight: 800; }
+.screens .shot { width: min(15rem, 100%); }
+@media (min-width: 56.25em) { .screens { grid-template-columns: repeat(4, 1fr); } }

@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://diceland.botalon.xyz/</loc>
+    <loc>https://diceland.botalon.xyz/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diceland.botalon.xyz/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diceland.botalon.xyz/es/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://diceland.botalon.xyz/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diceland.botalon.xyz/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diceland.botalon.xyz/es/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://diceland.botalon.xyz/en/help/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diceland.botalon.xyz/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diceland.botalon.xyz/es/ayuda/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://diceland.botalon.xyz/es/ayuda/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diceland.botalon.xyz/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diceland.botalon.xyz/es/ayuda/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://diceland.botalon.xyz/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diceland.botalon.xyz/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diceland.botalon.xyz/es/privacidad/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://diceland.botalon.xyz/es/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diceland.botalon.xyz/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://diceland.botalon.xyz/es/privacidad/"/>
     <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
